@@ -40,7 +40,17 @@ brew services restart jellyfin
 | [DEVELOPMENT.md](doc/DEVELOPMENT.md) | 👨‍💻 开发指南 |
 | [ARCHITECTURE.md](doc/ARCHITECTURE.md) | 🏗️ 架构设计 |
 | [LOCAL_TESTING.md](doc/LOCAL_TESTING.md) | 🧪 本地测试 |
-| [PROJECT_STATUS.md](doc/PROJECT_STATUS.md) | 📊 项目状态 |
+| [RELEASE_GUIDE.md](doc/RELEASE_GUIDE.md) | 📦 发布指南 |
+
+### 🤖 Agent 总结文档
+
+快速参考文档（由 AI Agent 生成）：
+
+| 文档 | 说明 |
+|------|------|
+| [doc/agent/QUICK_RELEASE.md](doc/agent/QUICK_RELEASE.md) | ⚡ 快速发布参考 |
+| [doc/agent/SCRIPTS_SUMMARY.md](doc/agent/SCRIPTS_SUMMARY.md) | 📦 脚本总结 |
+| [doc/agent/STRUCTURE.md](doc/agent/STRUCTURE.md) | 📁 项目结构说明 |
 
 ## 📁 项目结构
 
