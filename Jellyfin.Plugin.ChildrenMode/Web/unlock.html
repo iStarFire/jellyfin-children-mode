@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>家长验证 - 儿童模式</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px 20px;
+        }
+
+        .question-box {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .question-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .question-text {
+            font-size: 48px;
+            font-weight: bold;
+            color: #2196F3;
+            font-family: 'Courier New', monospace;
+            line-height: 1.2;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 18px;
+            text-align: center;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #2196F3;
+            box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+        }
+
+        .form-group input.error {
+            border-color: #f44336;
+            animation: shake 0.3s ease;
+        }
+
+        .form-group input.success {
+            border-color: #4CAF50;
+            background: #f1f8e9;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .feedback {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            display: none;
+            text-align: center;
+        }
+
+        .feedback.error {
+            background: #ffcdd2;
+            color: #c62828;
+            display: block;
+        }
+
+        .feedback.success {
+            background: #c8e6c9;
+            color: #2e7d32;
+            display: block;
+        }
+
+        .time-setting {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .time-setting.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .time-setting label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .time-setting input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .time-setting input:focus {
+            outline: none;
+            border-color: #2196F3;
+        }
+
+        .quick-select {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .quick-btn {
+            flex: 1;
+            min-width: 70px;
+            padding: 8px 12px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .quick-btn:hover {
+            border-color: #2196F3;
+            color: #2196F3;
+        }
+
+        .quick-btn.active {
+            background: #2196F3;
+            color: white;
+            border-color: #2196F3;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #2196F3;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1976D2;
+            box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .btn-secondary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-success {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #45a049;
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn-success:active {
+            transform: scale(0.98);
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #2196F3;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        .success-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .success-message h2 {
+            font-size: 24px;
+            color: #4CAF50;
+            margin-bottom: 12px;
+        }
+
+        .success-message p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 28px;
+            }
+
+            .question-text {
+                font-size: 36px;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔐 家长验证</h1>
+            <p>请回答数学题目以继续观看</p>
+        </div>
+
+        <div class="content">
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+            </div>
+
+            <div id="unlockForm">
+                <!-- 题目显示 -->
+                <div class="question-box">
+                    <div class="question-label">数学题目</div>
+                    <div class="question-text" id="questionText">? + ? = ?</div>
+                </div>
+
+                <!-- 答案输入 -->
+                <div class="form-group">
+                    <label for="answerInput">请输入答案</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="answerInput" placeholder="输入答案" inputmode="numeric">
+                    </div>
+                    <div id="feedback" class="feedback"></div>
+                </div>
+
+                <!-- 时间设置（验证成功后显示） -->
+                <div id="timeSetting" class="time-setting">
+                    <label for="newTimeLimit">设置新的观看时间（分钟）</label>
+                    <input type="number" id="newTimeLimit" min="5" max="480" value="60">
+                    <div class="quick-select">
+                        <button type="button" class="quick-btn" data-time="30">30分钟</button>
+                        <button type="button" class="quick-btn" data-time="60">60分钟</button>
+                        <button type="button" class="quick-btn" data-time="90">90分钟</button>
+                        <button type="button" class="quick-btn" data-time="120">120分钟</button>
+                    </div>
+                </div>
+
+                <!-- 操作按钮 -->
+                <div class="button-group">
+                    <button type="button" id="submitBtn" class="btn btn-primary">✓ 提交答案</button>
+                    <button type="button" id="cancelBtn" class="btn btn-secondary">✕ 取消</button>
+                </div>
+                <button type="button" id="confirmBtn" class="btn btn-success" style="display: none; width: 100%; margin-top: 12px;">✓ 确认并继续观看</button>
+            </div>
+
+            <div id="successMessage" class="success-message">
+                <div class="success-icon">✅</div>
+                <h2>验证成功！</h2>
+                <p>您已成功解锁，可以继续观看了。</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = '/api/childrenmode/unlock';
+        let currentQuestion = null;
+        let isVerified = false;
+        let userId = null;
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            getUserId();
+            generateQuestion();
+            setupEventListeners();
+        });
+
+        // 获取用户ID（从URL参数或localStorage）
+        function getUserId() {
+            const params = new URLSearchParams(window.location.search);
+            userId = params.get('userId') || localStorage.getItem('childrenModeUserId');
+            if (!userId) {
+                userId = 'default-user'; // 默认用户ID
+            }
+        }
+
+        // 设置事件监听
+        function setupEventListeners() {
+            const answerInput = document.getElementById('answerInput');
+            const submitBtn = document.getElementById('submitBtn');
+            const cancelBtn = document.getElementById('cancelBtn');
+            const confirmBtn = document.getElementById('confirmBtn');
+            const newTimeLimit = document.getElementById('newTimeLimit');
+            const quickBtns = document.querySelectorAll('.quick-btn');
+
+            answerInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    submitBtn.click();
+                }
+            });
+
+            submitBtn.addEventListener('click', verifyAnswer);
+            cancelBtn.addEventListener('click', closeUnlock);
+            confirmBtn.addEventListener('click', confirmUnlock);
+
+            newTimeLimit.addEventListener('input', updateQuickBtnState);
+
+            quickBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const time = btn.dataset.time;
+                    newTimeLimit.value = time;
+                    updateQuickBtnState();
+                });
+            });
+        }
+
+        // 生成新题目
+        async function generateQuestion() {
+            try {
+                showLoading(true);
+                const response = await fetch(`${API_BASE}/generate-question`, {
+                    method: 'POST'
+                });
+
+                if (!response.ok) throw new Error('Failed to generate question');
+
+                currentQuestion = await response.json();
+                document.getElementById('questionText').textContent = currentQuestion.questionText;
+                document.getElementById('answerInput').value = '';
+                document.getElementById('answerInput').focus();
+                showLoading(false);
+            } catch (error) {
+                showFeedback('生成题目失败: ' + error.message, 'error');
+                showLoading(false);
+            }
+        }
+
+        // 验证答案
+        async function verifyAnswer() {
+            const answer = document.getElementById('answerInput').value.trim();
+
+            if (!answer) {
+                showFeedback('请输入答案', 'error');
+                return;
+            }
+
+            try {
+                showLoading(true);
+                const response = await fetch(`${API_BASE}/verify`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        userId: userId,
+                        answer: answer,
+                        newTimeLimit: parseInt(document.getElementById('newTimeLimit').value)
+                    })
+                });
+
+                const result = await response.json();
+                showLoading(false);
+
+                if (result.success) {
+                    isVerified = true;
+                    document.getElementById('answerInput').classList.add('success');
+                    showFeedback('✅ 答案正确！', 'success');
+                    document.getElementById('submitBtn').style.display = 'none';
+                    document.getElementById('cancelBtn').style.display = 'none';
+                    document.getElementById('confirmBtn').style.display = 'block';
+                    document.getElementById('timeSetting').classList.add('show');
+                } else {
+                    document.getElementById('answerInput').classList.add('error');
+                    showFeedback('❌ ' + result.message, 'error');
+                    setTimeout(() => {
+                        document.getElementById('answerInput').classList.remove('error');
+                        document.getElementById('answerInput').value = '';
+                        document.getElementById('answerInput').focus();
+                    }, 500);
+                }
+            } catch (error) {
+                showFeedback('验证失败: ' + error.message, 'error');
+                showLoading(false);
+            }
+        }
+
+        // 确认并继续观看
+        function confirmUnlock() {
+            document.getElementById('unlockForm').style.display = 'none';
+            document.getElementById('successMessage').classList.add('show');
+
+            setTimeout(() => {
+                // 关闭解锁界面，返回播放页面
+                window.close();
+            }, 2000);
+        }
+
+        // 关闭解锁
+        function closeUnlock() {
+            if (confirm('确定要取消解锁吗？')) {
+                window.close();
+            }
+        }
+
+        // 显示反馈信息
+        function showFeedback(message, type) {
+            const feedback = document.getElementById('feedback');
+            feedback.textContent = message;
+            feedback.className = `feedback ${type}`;
+        }
+
+        // 显示/隐藏加载状态
+        function showLoading(show) {
+            document.getElementById('loading').style.display = show ? 'block' : 'none';
+        }
+
+        // 更新快速选择按钮状态
+        function updateQuickBtnState() {
+            const timeLimit = document.getElementById('newTimeLimit').value;
+            document.querySelectorAll('.quick-btn').forEach(btn => {
+                if (btn.dataset.time === timeLimit) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

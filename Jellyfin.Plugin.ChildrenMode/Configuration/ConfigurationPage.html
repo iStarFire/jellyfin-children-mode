@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>儿童模式 - 配置</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px 20px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: #2196F3;
+            box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+        }
+
+        .user-info {
+            background: #f5f5f5;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 8px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .slider-container {
+            margin-top: 12px;
+        }
+
+        .slider {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #e0e0e0;
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #2196F3;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .slider::-webkit-slider-thumb:hover {
+            background: #1976D2;
+            box-shadow: 0 0 0 8px rgba(33, 150, 243, 0.1);
+        }
+
+        .slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #2196F3;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .slider::-moz-range-thumb:hover {
+            background: #1976D2;
+            box-shadow: 0 0 0 8px rgba(33, 150, 243, 0.1);
+        }
+
+        .quick-select {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .quick-btn {
+            padding: 8px 16px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+
+        .quick-btn:hover {
+            border-color: #2196F3;
+            color: #2196F3;
+        }
+
+        .quick-btn.active {
+            background: #2196F3;
+            color: white;
+            border-color: #2196F3;
+        }
+
+        .toggle-switch {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 28px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider-toggle {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: 0.3s;
+            border-radius: 28px;
+        }
+
+        .slider-toggle:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider-toggle {
+            background-color: #4CAF50;
+        }
+
+        input:checked + .slider-toggle:before {
+            transform: translateX(22px);
+        }
+
+        .toggle-label {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .time-display {
+            background: #e3f2fd;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 8px;
+            font-size: 14px;
+            color: #1976D2;
+            font-weight: 600;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #45a049;
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .btn-secondary:active {
+            transform: scale(0.98);
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .message.success {
+            background: #c8e6c9;
+            color: #2e7d32;
+            display: block;
+        }
+
+        .message.error {
+            background: #ffcdd2;
+            color: #c62828;
+            display: block;
+        }
+
+        .footer {
+            background: #f5f5f5;
+            padding: 20px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 12px;
+            color: #999;
+            line-height: 1.6;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #2196F3;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 600px) {
+            .content {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>👶 儿童模式</h1>
+            <p>为孩子设置健康的观看时间限制</p>
+        </div>
+
+        <div class="content">
+            <div id="message" class="message"></div>
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+            </div>
+
+            <form id="configForm">
+                <!-- 用户选择 -->
+                <div class="form-group">
+                    <label for="userSelect">选择用户</label>
+                    <select id="userSelect" required>
+                        <option value="">-- 请选择用户 --</option>
+                    </select>
+                    <div id="userInfo" class="user-info" style="display: none;"></div>
+                </div>
+
+                <!-- 时间限制设置 -->
+                <div class="form-group">
+                    <label for="timeLimit">观看时间限制（分钟）</label>
+                    <input type="number" id="timeLimit" min="5" max="480" value="60" required>
+                    <div class="slider-container">
+                        <input type="range" id="timeSlider" class="slider" min="5" max="480" value="60" step="5">
+                    </div>
+                    <div class="quick-select">
+                        <button type="button" class="quick-btn" data-time="30">30分钟</button>
+                        <button type="button" class="quick-btn" data-time="60">60分钟</button>
+                        <button type="button" class="quick-btn" data-time="90">90分钟</button>
+                        <button type="button" class="quick-btn" data-time="120">120分钟</button>
+                    </div>
+                    <div class="time-display" id="timeDisplay">选择的时间：60 分钟</div>
+                </div>
+
+                <!-- 启用/禁用开关 -->
+                <div class="form-group">
+                    <label>启用时间限制</label>
+                    <div class="toggle-switch">
+                        <label class="switch">
+                            <input type="checkbox" id="enableToggle" checked>
+                            <span class="slider-toggle"></span>
+                        </label>
+                        <span class="toggle-label" id="toggleLabel">已启用</span>
+                    </div>
+                </div>
+
+                <!-- 操作按钮 -->
+                <div class="button-group">
+                    <button type="submit" class="btn btn-primary">💾 保存配置</button>
+                    <button type="reset" class="btn btn-secondary">🔄 重置</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="footer">
+            <strong>使用说明：</strong><br>
+            • 为指定用户设置观看时间限制<br>
+            • 超过时间限制后，播放将自动停止<br>
+            • 家长可通过数学验证解锁并重新设置时间<br>
+            • 时间限制范围：5-480分钟
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = '/api/childrenmode';
+        let currentUserId = null;
+        let currentConfig = null;
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            loadUsers();
+            setupEventListeners();
+        });
+
+        // 加载用户列表
+        async function loadUsers() {
+            try {
+                showLoading(true);
+                const response = await fetch(`${API_BASE}/jellyfin-users`);
+                if (!response.ok) throw new Error('Failed to load users');
+
+                const users = await response.json();
+                const select = document.getElementById('userSelect');
+
+                users.forEach(user => {
+                    const option = document.createElement('option');
+                    option.value = user.id;
+                    option.textContent = `${user.name}${user.isAdministrator ? ' (管理员)' : ''}`;
+                    select.appendChild(option);
+                });
+
+                showLoading(false);
+            } catch (error) {
+                showMessage('加载用户列表失败: ' + error.message, 'error');
+                showLoading(false);
+            }
+        }
+
+        // 设置事件监听
+        function setupEventListeners() {
+            const userSelect = document.getElementById('userSelect');
+            const timeLimit = document.getElementById('timeLimit');
+            const timeSlider = document.getElementById('timeSlider');
+            const enableToggle = document.getElementById('enableToggle');
+            const form = document.getElementById('configForm');
+            const quickBtns = document.querySelectorAll('.quick-btn');
+
+            userSelect.addEventListener('change', loadUserConfig);
+            timeLimit.addEventListener('input', updateTimeDisplay);
+            timeSlider.addEventListener('input', (e) => {
+                timeLimit.value = e.target.value;
+                updateTimeDisplay();
+            });
+            enableToggle.addEventListener('change', updateToggleLabel);
+            form.addEventListener('submit', saveConfig);
+
+            quickBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const time = btn.dataset.time;
+                    timeLimit.value = time;
+                    timeSlider.value = time;
+                    updateTimeDisplay();
+                    updateQuickBtnState();
+                });
+            });
+        }
+
+        // 加载用户配置
+        async function loadUserConfig() {
+            const userId = document.getElementById('userSelect').value;
+            if (!userId) {
+                document.getElementById('userInfo').style.display = 'none';
+                return;
+            }
+
+            currentUserId = userId;
+
+            try {
+                showLoading(true);
+                const response = await fetch(`${API_BASE}/users/${userId}`);
+
+                if (response.status === 404) {
+                    // 新用户，使用默认配置
+                    currentConfig = {
+                        userId: userId,
+                        timeLimit: 60,
+                        isEnabled: true
+                    };
+                    document.getElementById('timeLimit').value = 60;
+                    document.getElementById('timeSlider').value = 60;
+                    document.getElementById('enableToggle').checked = true;
+                } else if (response.ok) {
+                    currentConfig = await response.json();
+                    document.getElementById('timeLimit').value = currentConfig.timeLimit;
+                    document.getElementById('timeSlider').value = currentConfig.timeLimit;
+                    document.getElementById('enableToggle').checked = currentConfig.isEnabled;
+                } else {
+                    throw new Error('Failed to load user config');
+                }
+
+                updateTimeDisplay();
+                updateToggleLabel();
+                updateQuickBtnState();
+                showUserInfo();
+                showLoading(false);
+            } catch (error) {
+                showMessage('加载用户配置失败: ' + error.message, 'error');
+                showLoading(false);
+            }
+        }
+
+        // 显示用户信息
+        function showUserInfo() {
+            const userSelect = document.getElementById('userSelect');
+            const selectedOption = userSelect.options[userSelect.selectedIndex];
+            const userInfo = document.getElementById('userInfo');
+
+            userInfo.innerHTML = `
+                <strong>用户：</strong> ${selectedOption.text}<br>
+                <strong>用户ID：</strong> ${currentUserId}<br>
+                <strong>状态：</strong> ${currentConfig.isEnabled ? '✅ 已启用' : '❌ 已禁用'}
+            `;
+            userInfo.style.display = 'block';
+        }
+
+        // 更新时间显示
+        function updateTimeDisplay() {
+            const timeLimit = document.getElementById('timeLimit').value;
+            document.getElementById('timeDisplay').textContent = `选择的时间：${timeLimit} 分钟`;
+            updateQuickBtnState();
+        }
+
+        // 更新快速选择按钮状态
+        function updateQuickBtnState() {
+            const timeLimit = document.getElementById('timeLimit').value;
+            document.querySelectorAll('.quick-btn').forEach(btn => {
+                if (btn.dataset.time === timeLimit) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+
+        // 更新开关标签
+        function updateToggleLabel() {
+            const isEnabled = document.getElementById('enableToggle').checked;
+            document.getElementById('toggleLabel').textContent = isEnabled ? '已启用' : '已禁用';
+        }
+
+        // 保存配置
+        async function saveConfig(e) {
+            e.preventDefault();
+
+            if (!currentUserId) {
+                showMessage('请先选择用户', 'error');
+                return;
+            }
+
+            const config = {
+                userId: currentUserId,
+                userName: document.getElementById('userSelect').options[document.getElementById('userSelect').selectedIndex].text,
+                timeLimit: parseInt(document.getElementById('timeLimit').value),
+                isEnabled: document.getElementById('enableToggle').checked
+            };
+
+            try {
+                showLoading(true);
+                const response = await fetch(`${API_BASE}/users`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(config)
+                });
+
+                if (!response.ok) throw new Error('Failed to save config');
+
+                currentConfig = await response.json();
+                showMessage('✅ 配置保存成功！', 'success');
+                showUserInfo();
+                showLoading(false);
+            } catch (error) {
+                showMessage('❌ 保存配置失败: ' + error.message, 'error');
+                showLoading(false);
+            }
+        }
+
+        // 显示消息
+        function showMessage(message, type) {
+            const messageEl = document.getElementById('message');
+            messageEl.textContent = message;
+            messageEl.className = `message ${type}`;
+
+            if (type === 'success') {
+                setTimeout(() => {
+                    messageEl.className = 'message';
+                }, 3000);
+            }
+        }
+
+        // 显示/隐藏加载状态
+        function showLoading(show) {
+            document.getElementById('loading').style.display = show ? 'block' : 'none';
+        }
+    </script>
+</body>
+</html>
